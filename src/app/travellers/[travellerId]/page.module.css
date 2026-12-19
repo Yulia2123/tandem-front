@@ -2,11 +2,10 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding-top: 32px;
+  padding-top: 100px;
   padding-bottom: 64px;
 }
 
-/* Traveller profile */
 .profileInfo {
   flex-wrap: nowrap;
   gap: 24px;
@@ -14,12 +13,10 @@
   min-height: 113px;
 }
 
-/* Hide empty actions */
 .profileInfo > div:nth-child(3):empty {
   display: none;
 }
 
-/* Profile text */
 .profileInfo > div:nth-child(2) {
   flex: 0 1 auto;
   min-width: 0;
@@ -41,7 +38,6 @@
   height: auto;
 }
 
-/* Avatar */
 .profileInfo > div:first-child {
   width: 113px;
   height: 113px;
@@ -55,7 +51,6 @@
   height: 113px;
 }
 
-/* Stories */
 .stories {
   display: flex;
   flex-direction: column;
@@ -67,7 +62,6 @@
   min-width: 0;
 }
 
-/* Tablet */
 @media screen and (min-width: 768px) {
   .profileInfo > div:first-child {
     width: 145px;
@@ -89,7 +83,6 @@
   }
 }
 
-/* Desktop */
 @media screen and (min-width: 1440px) {
   .content {
     gap: 48px;
