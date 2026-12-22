@@ -52,3 +52,14 @@ export const getAllUsers = async (
   const response = await api.get(`/users/`, { params });
   return response.data;
 };
+
+export const updateAvatar = async (
+  file: File,
+): Promise<{ avatarUrl: string }> => {
+  const formData = new FormData();
+  formData.append('avatar', file);
+
+  const response = await api.patch('/users/me/avatar', formData);
+
+  return response.data;
+};

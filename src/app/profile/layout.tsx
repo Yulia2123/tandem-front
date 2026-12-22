@@ -56,7 +56,7 @@ export default function ProfileLayout({
       <Header />
       <main className={styles.main}>
         <div className={styles.container}>
-          <TravellerInfo user={user} />
+          <TravellerInfo user={user} editable />
 
           <ProfileTabs />
 

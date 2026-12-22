@@ -27,17 +27,23 @@
 
 .profileAboutAvatar {
   position: relative;
+  display: block;
   width: 113px;
   height: 113px;
   flex: 0 0 113px;
+  padding: 0;
   overflow: hidden;
+  border: 1px solid var(--color-border);
   border-radius: 50%;
   background-color: var(--color-border);
-  border: 1px solid var(--color-border);
+  cursor: pointer;
+  pointer-events: auto;
+  z-index: 1;
 }
 
 .profileAboutAvatarImg {
   object-fit: cover;
+  pointer-events: none;
 }
 
 .avatarPlaceholder {
@@ -82,7 +88,6 @@
   margin-bottom: 15px;
 }
 
-/* Tablet */
 @media screen and (min-width: 768px) {
   .profileAboutAvatar {
     width: 145px;
@@ -95,7 +100,6 @@
   }
 }
 
-/* Desktop */
 @media screen and (min-width: 1440px) {
   .profileAbout {
     margin-bottom: 48px;
@@ -108,4 +112,48 @@
   .meta {
     font-size: 20px;
   }
+}
+
+.avatarHint {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--color-text);
+  opacity: 0.7;
+  text-align: center;
+}
+
+.avatarEditActions {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.avatarSaveButton,
+.avatarCancelButton {
+  padding: 8px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.avatarSaveButton {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+.avatarCancelButton {
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.avatarSaveButton:disabled,
+.avatarCancelButton:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.avatarEditError {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #c0392b;
 }

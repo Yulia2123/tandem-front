@@ -21,7 +21,7 @@ export default function TravellerCard({ traveller, compact }: Props) {
         user={{
           _id: traveller._id,
           name: traveller.name,
-          avatar: traveller.avatarUrl,
+          avatarUrl: traveller.avatarUrl,
           articlesAmount: traveller.articlesAmount,
           // savedArticles: [],
         }}

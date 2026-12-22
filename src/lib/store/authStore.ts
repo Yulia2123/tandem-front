@@ -5,6 +5,7 @@ interface AuthState {
   user: User | null;
   isAuthenticated: boolean;
   setUser: (user: User) => void;
+  setAvatarUrl: (avatarUrl: string) => void;
   clearAuth: () => void;
 }
 
@@ -17,6 +18,11 @@ export const useAuthStore = create<AuthState>((set) => ({
       user,
       isAuthenticated: true,
     }),
+
+  setAvatarUrl: (avatarUrl) =>
+    set((state) => ({
+      user: state.user ? { ...state.user, avatarUrl } : null,
+    })),
 
   clearAuth: () =>
     set({

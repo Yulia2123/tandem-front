@@ -33,7 +33,7 @@ export default function AuthNavigation() {
 
   // const user = userData && 'data' in userData ? userData.data : userData;
 
-  const profileHref = '/profile';
+  const profileHref = '/profile/my-stories';
 
   const isLocationsCatalog =
     pathname === '/cataloges' || /^\/stories\/[^/]+$/.test(pathname);
@@ -124,7 +124,9 @@ export default function AuthNavigation() {
               <>
                 <Link
                   className={
-                    pathname.startsWith('/profile') ? css.active : css.link
+                    pathname.startsWith('/profile/my-stories')
+                      ? css.active
+                      : css.link
                   }
                   href={profileHref}
                   onClick={() => setIsOpen(false)}
@@ -170,6 +172,10 @@ export default function AuthNavigation() {
                 type="button"
                 className={css.profileButton}
                 aria-label="Профіль користувача"
+                onClick={() => {
+                  setIsOpen(false);
+                  router.push(profileHref);
+                }}
               >
                 {user?.avatarUrl ? (
                   <img
